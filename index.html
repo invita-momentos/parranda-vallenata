@@ -418,7 +418,7 @@
     <div class="floating-note note-4">♫</div>
 
     <!-- Audio de fondo -->
-    <audio id="musicaFondo" loop>
+    <audio id="musicaFondo" loop preload="none">
         <source src="/valle.mp3" type="audio/mpeg">
     </audio>
 
@@ -530,7 +530,7 @@
             return WHATSAPP_NUMBERS[Math.floor(Math.random() * WHATSAPP_NUMBERS.length)];
         }
 
-        function handleWhatsApp() {
+        function handleConfirm() {
             const phoneNumber = getRandomWhatsAppNumber();
             const message = encodeURIComponent("¡Hola! 🎵 Me animo para la parranda vallenata del sábado 29 de noviembre en Bello, Barrio Obrero. ¡Vamos a celebrar! 🪗🔥");
             const whatsappURL = `https://wa.me/${phoneNumber}?text=${message}`;
@@ -552,28 +552,32 @@
                 audio.pause();
                 audioIcon.className = 'fas fa-music';
                 audioBtn.classList.remove('playing');
+                isPlaying = false;
             } else {
-                audio.play();
-                audioIcon.className = 'fas fa-pause';
-                audioBtn.classList.add('playing');
+                audio.play().then(() => {
+                    audioIcon.className = 'fas fa-pause';
+                    audioBtn.classList.add('playing');
+                    isPlaying = true;
+                }).catch(err => {
+                    console.log('Error reproduciendo audio:', err);
+                });
             }
-            isPlaying = !isPlaying;
         }
 
-        // Intentar reproducir automáticamente después de interacción
-        document.addEventListener('DOMContentLoaded', function() {
-            document.body.addEventListener('click', function() {
-                if (!isPlaying) {
-                    audio.play().then(() => {
-                        isPlaying = true;
-                        audioIcon.className = 'fas fa-pause';
-                        audioBtn.classList.add('playing');
-                    }).catch(() => {
-                        console.log('Auto-play bloqueado. Usuario debe hacer clic en el botón de música.');
-                    });
-                }
-            }, { once: true });
-        });
+        // Reproducción automática solo después de primera interacción del usuario
+        let firstInteraction = false;
+        document.addEventListener('click', () => {
+            if (!firstInteraction && !isPlaying) {
+                firstInteraction = true;
+                audio.play().then(() => {
+                    isPlaying = true;
+                    audioIcon.className = 'fas fa-pause';
+                    audioBtn.classList.add('playing');
+                }).catch(() => {
+                    console.log('Auto-play bloqueado. Usuario debe hacer clic en el botón de música.');
+                });
+            }
+        }, { once: true });
 
         function createConfetti() {
             for (let i = 0; i < 30; i++) {
