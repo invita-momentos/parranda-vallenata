@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Parranda Vallenata! 🪗</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&family=Fredoka+One&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(135deg, #FFA500 0%, #FFD700 25%, #FF6B35 50%, #C41E3A 75%, #FFD700 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(196, 30, 58, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 450px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        /* Notas musicales flotantes */
+        .floating-note {
+            position: fixed;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(15deg); }
+        }
+
+        .note-1 { top: 10%; left: 10%; animation-delay: 0s; }
+        .note-2 { top: 30%; right: 5%; animation-delay: 2s; }
+        .note-3 { top: 60%; left: 5%; animation-delay: 4s; }
+        .note-4 { top: 50%; right: 10%; animation-delay: 1s; }
+
+        /* Encabezado */
+        .header {
+            text-align: center;
+            padding: 30px 0 20px 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 215, 0, 0.9));
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            margin-bottom: 25px;
+            border: 3px solid #C41E3A;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(196, 30, 58, 0.05) 10px,
+                rgba(196, 30, 58, 0.05) 20px
+            );
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .accordion-icon {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            animation: bounce 2s ease-in-out infinite;
+            filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .header h1 {
+            font-family: 'Caveat', cursive;
+            font-size: 3.5rem;
+            color: #C41E3A;
+            margin: 10px 0 5px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            color: #FF6B35;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Sección de llamada de atención */
+        .attention-section {
+            background: linear-gradient(135deg, #C41E3A 0%, #FF6B35 100%);
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            color: white;
+            text-align: center;
+            border: 3px dashed #FFD700;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            position: relative;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .attention-section .icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .attention-section p {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin: 8px 0;
+            line-height: 1.4;
+        }
+
+        /* Secciones de contenido */
+        .content-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #FFD700;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+
+        .content-section h2 {
+            font-family: 'Caveat', cursive;
+            font-size: 2.2rem;
+            color: #C41E3A;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .content-section .icon {
+            font-size: 1.8rem;
+            color: #FF6B35;
+        }
+
+        .content-section p {
+            font-size: 1rem;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        /* Tarjetas de requisitos */
+        .requirements-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .requirement-item {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(255, 107, 53, 0.2));
+            padding: 12px 15px;
+            border-radius: 12px;
+            border: 2px solid #FFD700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .requirement-item:hover {
+            transform: translateX(8px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .requirement-item .check-icon {
+            font-size: 1.5rem;
+            color: #FF6B35;
+            font-weight: bold;
+        }
+
+        .requirement-item p {
+            margin: 0;
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* Sección de detalles */
+        .details-box {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.1), rgba(255, 215, 0, 0.1));
+            padding: 18px;
+            border-radius: 15px;
+            border: 2px solid #C41E3A;
+            margin: 15px 0;
+        }
+
+        .details-box .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .details-box .detail-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .details-box .icon {
+            font-size: 1.5rem;
+            color: #FF6B35;
+            min-width: 30px;
+        }
+
+        /* Botón de llamada a la acción */
+        .cta-section {
+            background: linear-gradient(135deg, #C41E3A 0%, #A01629 100%);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            color: white;
+            text-align: center;
+            border: 4px solid #FFD700;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3); }
+            50% { box-shadow: 0 12px 50px rgba(255, 215, 0, 0.5); }
+        }
+
+        .cta-section h3 {
+            font-family: 'Caveat', cursive;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            font-weight: 600;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #C41E3A;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            font-family: 'Fredoka', sans-serif;
+            animation: pulse-button 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse-button {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .cta-button:active {
+            transform: scale(0.95);
+        }
+
+        .cta-button:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Control de audio */
+        .audio-control {
+            position: fixed;
+            bottom: 30px;
+            right: 20px;
+            z-index: 1000;
+            background: linear-gradient(135deg, #C41E3A, #FF6B35);
+            border: 3px solid #FFD700;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            animation: float-button 3s ease-in-out infinite;
+        }
+
+        @keyframes float-button {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .audio-control:hover {
+            transform: scale(1.1);
+        }
+
+        .audio-control i {
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .audio-control.playing i::before {
+            animation: pulse-icon 1s ease-in-out infinite;
+        }
+
+        @keyframes pulse-icon {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .footer p {
+            margin: 8px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 360px) {
+            .header h1 {
+                font-size: 2.8rem;
+            }
+            
+            .content-section h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        .emoji-dance {
+            display: inline-block;
+            animation: dance 1s ease-in-out infinite;
+        }
+
+        @keyframes dance {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Notas flotantes -->
+    <div class="floating-note note-1">♪</div>
+    <div class="floating-note note-2">♫</div>
+    <div class="floating-note note-3">♪</div>
+    <div class="floating-note note-4">♫</div>
+
+    <!-- Audio de fondo -->
+    <audio id="musicaFondo" loop>
+        <source src="/valle.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Control de música -->
+    <div class="audio-control" id="audioControl" onclick="toggleMusic()">
+        <i class="fas fa-music" id="audioIcon"></i>
+    </div>
+
+    <div class="container">
+        <!-- ENCABEZADO -->
+        <div class="header">
+            <div class="accordion-icon">🪗</div>
+            <h1>¡PARRANDA VALLENATA!</h1>
+            <p class="subtitle">Sabrosa 🎶</p>
+        </div>
+
+        <!-- ATENCIÓN -->
+        <div class="attention-section">
+            <div class="icon">⚠️</div>
+            <p>¡ATENCIÓN!</p>
+            <p>Se busca acompañante(s) con buena voz, mala voz o sin voz 😏🎶</p>
+        </div>
+
+        <!-- PROPÓSITO -->
+        <div class="content-section">
+            <h2><span class="icon">🔥</span> La Misión</h2>
+            <p>Cantar vallenaticos ricos y celebrar <strong>un año más de esta vida tan sabrosa</strong>.</p>
+            <p style="font-size: 1.3rem; color: #FF6B35; font-weight: 700;">💪 ¿Te animas?</p>
+        </div>
+
+        <!-- DETALLES -->
+        <div class="details-box">
+            <div class="detail-item">
+                <span class="icon">📅</span>
+                <span><strong>Sábado 29 de noviembre de 2025</strong></span>
+            </div>
+            <div class="detail-item">
+                <span class="icon">📍</span>
+                <span><strong>Bello, Barrio Obrero</strong></span>
+            </div>
+            <div class="detail-item">
+                <span class="icon">🎵</span>
+                <span>¡Tan buena que hasta el acordeonero pidió permiso pa' no irse temprano! 😂</span>
+            </div>
+        </div>
+
+        <!-- REQUISITOS -->
+        <div class="content-section">
+            <h2><span class="icon">✨</span> Buscamos</h2>
+            <div class="requirements-list">
+                <div class="requirement-item">
+                    <span class="check-icon">✔️</span>
+                    <p>Risas espontáneas</p>
+                </div>
+                <div class="requirement-item">
+                    <span class="check-icon">✔️</span>
+                    <p>Energía nivel "¡pásame otra que esta está muy buena!"</p>
+                </div>
+                <div class="requirement-item">
+                    <span class="check-icon">✔️</span>
+                    <p>Talento vocal… o al menos ganas de gritar los coros 🤣</p>
+                </div>
+                <div class="requirement-item">
+                    <span class="check-icon">✔️</span>
+                    <p>Si baila, suma puntos. Si no baila, también sirve.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- LLAMADA A LA ACCIÓN PRINCIPAL -->
+        <div class="cta-section">
+            <h3>👉 La Pregunta 👈</h3>
+            <p>¿Te vas conmigo a esta parranda o te da miedo que terminemos cantando <strong>"Dime pajarito"</strong> a grito herido?</p>
+            <p style="font-size: 1.3rem; margin-top: 15px;">😏🪗</p>
+        </div>
+
+        <!-- CONCLUSIÓN -->
+        <div class="content-section">
+            <h2><span class="icon">🎊</span> La Promesa</h2>
+            <p>Vamos a celebrar la vida como se debe:</p>
+            <p style="font-size: 1.15rem; color: #FF6B35; font-weight: 700; line-height: 1.8;">
+                🎤 Cantando<br>
+                😂 Riéndonos<br>
+                😋 Disfrutando sin prisa
+            </p>
+        </div>
+
+        <!-- BOTÓN FINAL -->
+        <div style="text-align: center; margin-bottom: 20px;">
+            <button class="cta-button" onclick="handleConfirm()">
+                <span class="emoji-dance">🔥</span> ¡ME ANIMO! <span class="emoji-dance">🔥</span>
+            </button>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <p>Porque la parranda es de dos y la alegría es para todos 🎵</p>
+            <p style="font-size: 1.3rem; margin-top: 15px;">¿Vas o qué? 😏</p>
+        </div>
+    </div>
+
+    <script>
+        // Números de WhatsApp (reemplazar con números reales)
+        const WHATSAPP_NUMBERS = [
+            '573108915192', // Reemplaza con tu número
+        ];
+
+        function getRandomWhatsAppNumber() {
+            return WHATSAPP_NUMBERS[Math.floor(Math.random() * WHATSAPP_NUMBERS.length)];
+        }
+
+        function handleWhatsApp() {
+            const phoneNumber = getRandomWhatsAppNumber();
+            const message = encodeURIComponent("¡Hola! 🎵 Me animo para la parranda vallenata del sábado 29 de noviembre en Bello, Barrio Obrero. ¡Vamos a celebrar! 🪗🔥");
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${message}`;
+            
+            // Abrir WhatsApp
+            window.open(whatsappURL, '_blank');
+            
+            // Efecto confeti
+            createConfetti();
+        }
+
+        const audio = document.getElementById('musicaFondo');
+        const audioBtn = document.getElementById('audioControl');
+        const audioIcon = document.getElementById('audioIcon');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                audio.pause();
+                audioIcon.className = 'fas fa-music';
+                audioBtn.classList.remove('playing');
+            } else {
+                audio.play();
+                audioIcon.className = 'fas fa-pause';
+                audioBtn.classList.add('playing');
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Intentar reproducir automáticamente después de interacción
+        document.addEventListener('DOMContentLoaded', function() {
+            document.body.addEventListener('click', function() {
+                if (!isPlaying) {
+                    audio.play().then(() => {
+                        isPlaying = true;
+                        audioIcon.className = 'fas fa-pause';
+                        audioBtn.classList.add('playing');
+                    }).catch(() => {
+                        console.log('Auto-play bloqueado. Usuario debe hacer clic en el botón de música.');
+                    });
+                }
+            }, { once: true });
+        });
+
+        function createConfetti() {
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.innerHTML = '🎉';
+                confetti.style.position = 'fixed';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-20px';
+                confetti.style.fontSize = (Math.random() * 1 + 0.5) + 'rem';
+                confetti.style.opacity = '1';
+                confetti.style.pointerEvents = 'none';
+                confetti.style.zIndex = '9999';
+                
+                document.body.appendChild(confetti);
+                
+                const duration = Math.random() * 2 + 2;
+                const startTime = Date.now();
+                
+                function animate() {
+                    const elapsed = (Date.now() - startTime) / 1000;
+                    const progress = elapsed / duration;
+                    
+                    if (progress > 1) {
+                        confetti.remove();
+                        return;
+                    }
+                    
+                    confetti.style.top = (progress * window.innerHeight) + 'px';
+                    confetti.style.left = (Math.random() * 100) + '%';
+                    confetti.style.opacity = 1 - progress;
+                    
+                    requestAnimationFrame(animate);
+                }
+                
+                animate();
+            }
+        }
+
+        // Efecto de entrada
+        window.addEventListener('load', () => {
+            const header = document.querySelector('.header');
+            header.style.animation = 'slideDown 0.6s ease-out';
+        });
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideDown {
+                from {
+                    opacity: 0;
+                    transform: translateY(-30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
